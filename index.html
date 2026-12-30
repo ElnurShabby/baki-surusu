@@ -210,6 +210,7 @@ for(let j=0;j<=gz;j++)for(let i=0;i<=gx;i++){const x=B.x0+i*G,z=B.z0+j*G,sd=coas
 function gy(x,z){const u=clamp((x-B.x0)/G,0,gx-.001),v=clamp((z-B.z0)/G,0,gz-.001),i=floor(u),j=floor(v),f=u-i,g=v-j,k=j*(gx+1)+i;return lerp(lerp(HG[k],HG[k+1],f),lerp(HG[k+gx+1],HG[k+gx+2],f),g)}
 
 /* ===== Səhnə ===== */
+if(!(()=>{try{const c=document.createElement('canvas');return c.getContext('webgl2')||c.getContext('webgl')}catch(e){}})()){$('load').textContent='Bu brauzerdə 3D qrafika (WebGL) işləmir. Oyunu Chrome və ya Safari-də aç, ya da brauzerin aparat sürətləndirməsini yandır.';throw new Error('webgl yoxdur')}
 const R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});
 let pr=min(devicePixelRatio||1,1.75);R.setPixelRatio(pr);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 R.toneMapping=T.ACESFilmicToneMapping;
