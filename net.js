@@ -4,7 +4,7 @@ const AB='abcdefghjkmnpqrstuvwxyz23456789',rn=n=>[...crypto.getRandomValues(new 
 let code=(location.hash.match(/^#oda-([a-z0-9]{4,20})$/)||[])[1];if(!code){code=rn(10);history.replaceState(null,'','#oda-'+code)}
 addEventListener('hashchange',()=>location.reload());
 window.ODA=code;
-const SV=window.BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],id=rn(12),T0='bakisurusu/v1/'+code+'/',P=new Map(),onP=[],onC=[],cl=[];
+const SV=window.BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'],id=rn(12),T0='bakisurusu/v1/'+code+'/',P=new Map(),onP=[],onC=[],cl=[];
 let me={peer:id,isMe:true,sameTab:true,kind:'viewer',presence:{}},n=Date.now(),dirty=true,last=0,up=null,q=false;
 const fire=()=>{if(q)return;q=true;setTimeout(()=>{q=false;const peers=[me,...[...P.values()].map(p=>p.e)];onP.forEach(f=>f({peers}))},8)};
 const link=()=>{const u=cl.some(c=>c.connected);if(u!==up){up=u;onC.forEach(f=>f(u));if(u)dirty=true}};
